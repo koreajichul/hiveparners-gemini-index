@@ -1,0 +1,2577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HIVE PARTNERS | 주식회사 하이브파트너스 — 통합 마케팅 에이전시</title>
+  <meta name="description" content="2008년 설립, 18년 업력의 통합 마케팅 파트너 주식회사 하이브파트너스. 공공기관·지자체·기업을 위한 마케팅 전략, SNS 운영, 광고, 디자인, 영상, 웹 개발." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --amber: #FFC107;
+      --amber-hover: #E5A900;
+      --amber-soft: rgba(255, 193, 7, 0.14);
+      --dark: #111111;
+      --dark-secondary: #1D1D1F;
+      --dark-portfolio: #171717;
+      --light: #FFFFFF;
+      --mist: #F4F4F5;
+      --body: #454545;
+      --muted: #8E8E93;
+      --border-light: rgba(17, 17, 17, 0.1);
+      --border-dark: rgba(255, 255, 255, 0.12);
+
+      --font-display: 'Plus Jakarta Sans', 'Pretendard', -apple-system, sans-serif;
+      --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --container-max: 1360px;
+      --gutter: 24px;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--dark);
+      color: var(--body);
+    }
+
+    body {
+      font-family: var(--font-body);
+      line-height: 1.6;
+      letter-spacing: -0.02em;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    ul, ol { list-style: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: calc(var(--container-max) + 80px);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.03em;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--amber);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.8vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+    }
+
+    .section-pad {
+      padding: clamp(80px, 10vw, 140px) 0;
+    }
+
+    /* Split-Text Reveal Utility */
+    .reveal-mask {
+      overflow: hidden;
+      display: block;
+    }
+
+    .reveal-line {
+      display: block;
+      transform: translateY(105%);
+      opacity: 0;
+      transition: transform 0.85s var(--ease-out-expo), opacity 0.6s ease;
+    }
+
+    .is-visible .reveal-line,
+    .reveal-line.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: transform 0.75s var(--ease-out-expo), opacity 0.75s ease;
+    }
+
+    .fade-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Text Roll-up Hover (NOWCOS Style) */
+    .rollup {
+      position: relative;
+      display: inline-flex;
+      overflow: hidden;
+      line-height: 1.25;
+      vertical-align: middle;
+    }
+
+    .rollup span {
+      display: inline-block;
+      transition: transform 0.35s var(--ease-out-expo);
+    }
+
+    .rollup span:last-child {
+      position: absolute;
+      left: 0;
+      top: 100%;
+    }
+
+    .rollup-trigger:hover .rollup span:first-child,
+    .rollup-trigger:focus-visible .rollup span:first-child {
+      transform: translateY(-100%);
+    }
+
+    .rollup-trigger:hover .rollup span:last-child,
+    .rollup-trigger:focus-visible .rollup span:last-child {
+      transform: translateY(-100%);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-out-expo);
+      will-change: transform;
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: var(--dark);
+    }
+
+    .btn-primary:hover {
+      background: var(--amber-hover);
+    }
+
+    .btn-outline-dark {
+      border: 1px solid var(--border-dark);
+      color: var(--light);
+    }
+
+    .btn-outline-dark:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    /* ==========================================================================
+       2. SECTION 00: GNB (HEADER)
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: transform 0.4s var(--ease-out-expo), background-color 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.is-scrolled {
+      padding: 14px 0;
+      background: rgba(17, 17, 17, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--border-dark);
+    }
+
+    .site-header.is-hidden {
+      transform: translateY(-100%);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--light);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      background: var(--amber);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: grid;
+      place-items: center;
+      transition: transform 0.4s var(--ease-out-expo);
+    }
+
+    .brand-logo:hover .brand-mark {
+      transform: rotate(30deg);
+    }
+
+    .gnb-nav {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      color: rgba(255, 255, 255, 0.85);
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+
+    .gnb-nav a .rollup span:last-child {
+      color: var(--amber);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-cta {
+      padding: 10px 20px;
+      font-size: 0.875rem;
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border-dark);
+      color: var(--light);
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      background: var(--dark);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 28px 40px;
+      gap: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-16px);
+      transition: opacity 0.35s ease, transform 0.4s var(--ease-out-expo);
+    }
+
+    .mobile-drawer.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .mobile-drawer a {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--light);
+      border-bottom: 1px solid var(--border-dark);
+      padding-bottom: 14px;
+    }
+
+    .mobile-drawer a:hover { color: var(--amber); }
+
+    /* ==========================================================================
+       3. SECTION 01: HERO (DARK)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background: var(--dark);
+      color: var(--light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 132px 0 48px;
+      overflow: hidden;
+    }
+
+    #hiveCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 75% 30%, rgba(255, 193, 7, 0.12), transparent 50%),
+                  linear-gradient(180deg, rgba(17, 17, 17, 0.2) 0%, rgba(17, 17, 17, 0.9) 100%);
+      pointer-events: none;
+    }
+
+    .hero-main {
+      position: relative;
+      z-index: 2;
+      margin: auto 0;
+      padding: 40px 0 56px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-dark);
+      background: rgba(255, 255, 255, 0.04);
+      font-family: var(--font-display);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      letter-spacing: 0.06em;
+      margin-bottom: 28px;
+    }
+
+    .hero-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 12px var(--amber);
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 6.2vw, 5.25rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      margin-bottom: 24px;
+      max-width: 1060px;
+    }
+
+    .hero-title .accent {
+      color: var(--amber);
+    }
+
+    .hero-sub {
+      font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 640px;
+      margin-bottom: 40px;
+      font-weight: 400;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-bottom {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--border-dark);
+      padding-top: 28px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(150px, auto));
+      gap: 44px;
+    }
+
+    .stat-item .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.2vw, 2.85rem);
+      font-weight: 800;
+      color: var(--light);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-item .stat-num span {
+      color: var(--amber);
+    }
+
+    .stat-item .stat-label {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .scroll-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-family: var(--font-display);
+      font-size: 0.8125rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .scroll-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-dark);
+      display: grid;
+      place-items: center;
+      color: var(--amber);
+      animation: bounceY 2.2s infinite ease-in-out;
+    }
+
+    @keyframes bounceY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* ==========================================================================
+       4. SECTION 02: MARQUEE TICKER & ABOUT US (LIGHT)
+       ========================================================================== */
+    .marquee-bar {
+      background: var(--amber);
+      color: var(--dark);
+      padding: 16px 0;
+      overflow: hidden;
+      border-top: 1px solid rgba(17, 17, 17, 0.08);
+      border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .marquee-bar:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      padding-right: 36px;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .marquee-sep {
+      width: 8px;
+      height: 8px;
+      background: var(--dark);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .about-section {
+      background: var(--light);
+      color: var(--dark);
+    }
+
+    .about-split {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .about-lead {
+      position: sticky;
+      top: 112px;
+    }
+
+    .about-desc {
+      margin-top: 24px;
+      font-size: 1.0625rem;
+      color: var(--body);
+      line-height: 1.75;
+    }
+
+    .name-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .name-card {
+      background: var(--dark);
+      color: var(--light);
+      padding: 32px 28px;
+      border-radius: var(--radius-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .name-card::after {
+      content: '';
+      position: absolute;
+      right: -18px;
+      bottom: -18px;
+      width: 88px;
+      height: 88px;
+      background: rgba(255, 193, 7, 0.14);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    }
+
+    .name-card .word {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--amber);
+      margin-bottom: 12px;
+    }
+
+    .name-card p {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.65;
+      position: relative;
+      z-index: 1;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .value-card {
+      background: var(--mist);
+      padding: 24px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      transition: transform 0.35s var(--ease-out-expo), border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .value-card:hover {
+      transform: translateY(-4px);
+      background: var(--light);
+      border-color: var(--amber);
+      box-shadow: 0 12px 30px rgba(17, 17, 17, 0.06);
+    }
+
+    .value-en {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--amber-hover);
+      margin-bottom: 8px;
+    }
+
+    .value-ko {
+      font-size: 1.1875rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .value-desc {
+      font-size: 0.875rem;
+      color: var(--body);
+    }
+
+    /* ==========================================================================
+       5. SECTION 03: WHY HIVE PARTNERS — STICKY STEPPER (MIST LIGHT)
+       ========================================================================== */
+    .why-section {
+      background: var(--mist);
+      color: var(--dark);
+      border-top: 1px solid var(--border-light);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .why-sticky {
+      position: sticky;
+      top: 120px;
+    }
+
+    .step-counter {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-top: 36px;
+      font-family: var(--font-display);
+    }
+
+    .step-big {
+      font-size: clamp(4.5rem, 7vw, 6.5rem);
+      font-weight: 800;
+      line-height: 0.95;
+      color: var(--dark);
+      transition: opacity 0.25s ease;
+    }
+
+    .step-total {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .step-nav {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .step-pill {
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      background: rgba(17, 17, 17, 0.06);
+      color: var(--muted);
+      transition: all 0.25s ease;
+    }
+
+    .step-pill.is-active {
+      background: var(--dark);
+      color: var(--amber);
+    }
+
+    .why-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .why-card {
+      background: var(--light);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: clamp(28px, 4vw, 48px);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.4s var(--ease-out-expo);
+    }
+
+    .why-card.is-active {
+      border-color: var(--dark);
+      box-shadow: 0 20px 44px rgba(17, 17, 17, 0.07);
+    }
+
+    .why-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .why-num {
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--amber-soft);
+      color: var(--dark);
+    }
+
+    .why-tag {
+      font-family: var(--font-display);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .why-card h3 {
+      font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--dark);
+    }
+
+    .why-card p {
+      font-size: 1rem;
+      color: var(--body);
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    .why-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .metric-chip {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--dark);
+      background: var(--mist);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ==========================================================================
+       6. SECTION 04: WHAT WE DO — 6 SERVICES (DARK)
+       ========================================================================== */
+    .services-section {
+      background: var(--dark);
+      color: var(--light);
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+    }
+
+    .section-sub {
+      max-width: 440px;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--dark-secondary);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 300px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s var(--ease-out-expo), border-color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--amber);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.45s var(--ease-out-expo);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 193, 7, 0.45);
+      background: #232326;
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .service-idx {
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 800;
+      color: var(--amber);
+    }
+
+    .service-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-dark);
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      transition: all 0.3s var(--ease-out-expo);
+    }
+
+    .service-card:hover .service-arrow {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: var(--dark);
+      transform: rotate(45deg);
+    }
+
+    .service-en {
+      font-family: var(--font-display);
+      font-size: 0.8125rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .service-title {
+      font-size: 1.375rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--light);
+    }
+
+    .service-desc {
+      font-size: 0.9375rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 24px;
+      line-height: 1.65;
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .service-tags span {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* ==========================================================================
+       7. SECTION 05: OUR PROJECTS — PORTFOLIO (DARK)
+       ========================================================================== */
+    .portfolio-section {
+      background: var(--dark-portfolio);
+      color: var(--light);
+      border-top: 1px solid var(--border-dark);
+      position: relative;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-dark);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.75);
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--amber);
+      color: var(--light);
+    }
+
+    .filter-btn.is-active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: var(--dark);
+    }
+
+    /* Featured 4 Award Winners */
+    .featured-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      font-size: 0.875rem;
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 64px;
+    }
+
+    .featured-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      min-height: 290px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border-dark);
+      transition: transform 0.45s var(--ease-out-expo), border-color 0.3s ease;
+    }
+
+    .featured-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--amber);
+    }
+
+    .fc-bg-1 { background: linear-gradient(145deg, #25221A 0%, #141416 65%, #2D240E 100%); }
+    .fc-bg-2 { background: linear-gradient(145deg, #16232B 0%, #141416 65%, #1E323D 100%); }
+    .fc-bg-3 { background: linear-gradient(145deg, #241D2A 0%, #141416 65%, #342614 100%); }
+    .fc-bg-4 { background: linear-gradient(145deg, #261E18 0%, #141416 65%, #3B2D19 100%); }
+
+    .fc-award-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 193, 7, 0.16);
+      border: 1px solid rgba(255, 193, 7, 0.4);
+      color: var(--amber);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .fc-pattern {
+      position: absolute;
+      right: -20px;
+      top: 40%;
+      width: 130px;
+      height: 130px;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    .fc-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .fc-sector {
+      font-size: 0.8125rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .fc-client {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--light);
+      margin-bottom: 6px;
+    }
+
+    .fc-desc {
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* RAWWAVE-style Interactive Archive List */
+    .archive-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-dark);
+      font-family: var(--font-display);
+      font-size: 0.8125rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .project-list {
+      position: relative;
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: 3.5fr 4.5fr 2fr 1fr;
+      align-items: center;
+      gap: 16px;
+      padding: 22px 14px;
+      border-bottom: 1px solid var(--border-dark);
+      transition: background-color 0.25s ease, padding-left 0.35s var(--ease-out-expo), opacity 0.25s ease;
+      cursor: default;
+    }
+
+    .project-row.is-hidden {
+      display: none;
+    }
+
+    .project-row:hover {
+      background: rgba(255, 255, 255, 0.04);
+      padding-left: 24px;
+    }
+
+    .project-client {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--light);
+      transition: color 0.25s ease;
+    }
+
+    .project-row:hover .project-client {
+      color: var(--amber);
+    }
+
+    .project-task {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .project-cat {
+      font-family: var(--font-display);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--muted);
+      justify-self: start;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-dark);
+    }
+
+    .project-arrow {
+      justify-self: end;
+      color: var(--muted);
+      font-size: 1.125rem;
+      transition: transform 0.3s var(--ease-out-expo), color 0.25s ease;
+    }
+
+    .project-row:hover .project-arrow {
+      color: var(--amber);
+      transform: translateX(6px);
+    }
+
+    /* Floating Hover Preview (Desktop Hover Only) */
+    .floating-preview {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 280px;
+      height: 190px;
+      border-radius: var(--radius-md);
+      pointer-events: none;
+      z-index: 500;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.86);
+      transition: opacity 0.28s ease, transform 0.35s var(--ease-out-expo);
+      overflow: hidden;
+      border: 1px solid rgba(255, 193, 7, 0.5);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      color: var(--light);
+      background: #1C1C1F;
+    }
+
+    .floating-preview.is-active {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1) rotate(var(--tilt, -1.5deg));
+    }
+
+    .fp-tag {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    .fp-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .fp-sub {
+      font-size: 0.8125rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* ==========================================================================
+       8. SECTION 06: AWARDS, CERTIFICATIONS & HISTORY (LIGHT)
+       ========================================================================== */
+    .awards-section {
+      background: var(--light);
+      color: var(--dark);
+    }
+
+    .awards-banner {
+      background: var(--dark);
+      color: var(--light);
+      border-radius: var(--radius-lg);
+      padding: clamp(28px, 4vw, 48px);
+      display: grid;
+      grid-template-columns: 1.1fr 1.4fr;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .awards-banner::after {
+      content: '';
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(255, 193, 7, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .awards-banner h3 {
+      font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 10px 0 12px;
+    }
+
+    .awards-banner h3 span { color: var(--amber); }
+
+    .awards-banner p {
+      font-size: 0.9375rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .awards-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .award-mini-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+    }
+
+    .award-mini-item .year {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 4px;
+    }
+
+    .award-mini-item .name {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--light);
+    }
+
+    /* Certifications Strip */
+    .cert-block {
+      margin-bottom: 72px;
+    }
+
+    .sub-heading {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .sub-note {
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .cert-item {
+      background: var(--mist);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cert-year {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--amber-hover);
+    }
+
+    .cert-name {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--dark);
+      line-height: 1.4;
+    }
+
+    /* Horizontal Interactive Timeline */
+    .timeline-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tl-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-light);
+      display: grid;
+      place-items: center;
+      color: var(--dark);
+      transition: all 0.25s ease;
+    }
+
+    .tl-btn:hover {
+      background: var(--dark);
+      border-color: var(--dark);
+      color: var(--amber);
+    }
+
+    .timeline-scroller {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 16px 4px 24px;
+      cursor: grab;
+      scrollbar-width: thin;
+      scrollbar-color: var(--amber) var(--mist);
+      scroll-snap-type: x proximity;
+    }
+
+    .timeline-scroller:active { cursor: grabbing; }
+
+    .timeline-card {
+      flex: 0 0 260px;
+      scroll-snap-align: start;
+      background: var(--light);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 24px 22px;
+      position: relative;
+      transition: border-color 0.25s ease, transform 0.3s var(--ease-out-expo);
+    }
+
+    .timeline-card:hover {
+      border-color: var(--dark);
+      transform: translateY(-4px);
+    }
+
+    .timeline-card.is-highlight {
+      border-color: var(--amber);
+      background: #FFFDF5;
+    }
+
+    .tl-year {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tl-year::before {
+      content: '';
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    .tl-text {
+      font-size: 0.9375rem;
+      color: var(--body);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       9. SECTION 07: CONTACT CTA & FOOTER (DARK)
+       ========================================================================== */
+    .contact-section {
+      background: var(--dark);
+      color: var(--light);
+      padding: clamp(88px, 11vw, 148px) 0 48px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 5.5fr 6.5fr;
+      gap: 64px;
+      align-items: start;
+      padding-bottom: 72px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .contact-headline {
+      font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 20px;
+    }
+
+    .contact-headline span { color: var(--amber); }
+
+    .contact-lead {
+      font-size: 1.0625rem;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 36px;
+      max-width: 440px;
+    }
+
+    .direct-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .direct-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--light);
+      transition: color 0.25s ease;
+    }
+
+    .direct-link:hover { color: var(--amber); }
+
+    .direct-link small {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      width: 52px;
+    }
+
+    /* Quick Inquiry Form */
+    .inquiry-box {
+      background: var(--dark-secondary);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 3.5vw, 40px);
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 10px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .service-chip {
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-dark);
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.78);
+      transition: all 0.2s ease;
+    }
+
+    .service-chip.is-selected {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      color: var(--light);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      transition: border-color 0.25s ease;
+    }
+
+    .form-input::placeholder, .form-textarea::placeholder {
+      color: var(--muted);
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--amber);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 110px;
+      margin-bottom: 18px;
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .privacy-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8125rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .privacy-check input {
+      accent-color: var(--amber);
+      width: 16px;
+      height: 16px;
+    }
+
+    .form-status {
+      margin-top: 14px;
+      font-size: 0.875rem;
+      color: var(--amber);
+      min-height: 22px;
+    }
+
+    /* Footer Meta */
+    .footer-meta {
+      padding-top: 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .company-info p {
+      margin-bottom: 5px;
+      line-height: 1.6;
+    }
+
+    .company-info strong {
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 600;
+    }
+
+    .footer-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .footer-links a:hover { color: var(--amber); }
+
+    /* ==========================================================================
+       10. RESPONSIVE & ACCESSIBILITY
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .about-split, .why-grid, .contact-grid, .awards-banner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .about-lead, .why-sticky { position: static; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .featured-grid { grid-template-columns: repeat(2, 1fr); }
+      .cert-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 767px) {
+      .container { padding: 0 20px; }
+      .gnb-nav, .header-cta { display: none; }
+      .mobile-toggle { display: inline-flex; }
+      .hero { padding-top: 108px; }
+      .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .name-cards, .values-grid, .services-grid, .featured-grid, .awards-mini-grid, .form-row {
+        grid-template-columns: 1fr;
+      }
+      .cert-grid { grid-template-columns: 1fr 1fr; }
+      .project-row {
+        grid-template-columns: 1fr auto;
+        row-gap: 6px;
+        padding: 18px 8px;
+      }
+      .project-task { grid-column: 1 / -1; font-size: 0.875rem; }
+      .project-cat { grid-column: 1; }
+      .project-arrow { grid-column: 2; grid-row: 1; }
+      .archive-head { display: none; }
+      .footer-right { align-items: flex-start; }
+    }
+
+    @media (hover: none) {
+      .floating-preview { display: none !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-line, .fade-up {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       SECTION 00: GNB (HEADER)
+       ======================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="HIVE PARTNERS 홈으로">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>HIVE PARTNERS</span>
+      </a>
+
+      <nav class="gnb-nav" aria-label="주요 메뉴">
+        <a href="#about" class="rollup-trigger">
+          <span class="rollup"><span>About</span><span aria-hidden="true">About</span></span>
+        </a>
+        <a href="#services" class="rollup-trigger">
+          <span class="rollup"><span>Services</span><span aria-hidden="true">Services</span></span>
+        </a>
+        <a href="#portfolio" class="rollup-trigger">
+          <span class="rollup"><span>Portfolio</span><span aria-hidden="true">Portfolio</span></span>
+        </a>
+        <a href="#awards" class="rollup-trigger">
+          <span class="rollup"><span>Awards</span><span aria-hidden="true">Awards</span></span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-primary header-cta rollup-trigger">
+          <span class="rollup"><span>프로젝트 문의</span><span aria-hidden="true">프로젝트 문의</span></span>
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="메뉴 열기" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="#about" class="drawer-link">About</a>
+    <a href="#why" class="drawer-link">Why HIVE</a>
+    <a href="#services" class="drawer-link">Services</a>
+    <a href="#portfolio" class="drawer-link">Portfolio</a>
+    <a href="#awards" class="drawer-link">Awards &amp; History</a>
+    <a href="#contact" class="btn btn-primary drawer-link" style="margin-top: 12px; font-size: 1rem;">프로젝트 문의하기</a>
+  </div>
+
+  <main id="top">
+    <!-- ======================================================================
+         SECTION 01: HERO (DARK)
+         ====================================================================== -->
+    <section class="hero">
+      <canvas id="hiveCanvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-main">
+        <div class="hero-badge fade-up">
+          <span class="dot" aria-hidden="true"></span>
+          <span>INTEGRATED MARKETING AGENCY · SINCE 2008</span>
+        </div>
+
+        <h1 class="hero-title" data-reveal>
+          <span class="reveal-mask"><span class="reveal-line">함께 만드는 가치,</span></span>
+          <span class="reveal-mask"><span class="reveal-line">더 크게 연결되는 <span class="accent">가능성.</span></span></span>
+        </h1>
+
+        <p class="hero-sub fade-up">
+          전략에서 실행까지, 18년 업력의 통합 마케팅 파트너.<br />
+          공공기관·지자체·기업의 브랜드를 집단지성의 크리에이티브로 확장합니다.
+        </p>
+
+        <div class="hero-cta-group fade-up">
+          <a href="#contact" class="btn btn-primary magnetic rollup-trigger">
+            <span class="rollup"><span>프로젝트 문의하기</span><span aria-hidden="true">프로젝트 문의하기</span></span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="#portfolio" class="btn btn-outline-dark magnetic rollup-trigger">
+            <span class="rollup"><span>포트폴리오 보기</span><span aria-hidden="true">포트폴리오 보기</span></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="container hero-bottom">
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num"><strong class="count-up" data-target="18">0</strong><span>+</span></div>
+            <div class="stat-label">Years (Since 2008)</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num"><strong class="count-up" data-target="6">0</strong></div>
+            <div class="stat-label">Core Services</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num"><strong class="count-up" data-target="4">0</strong></div>
+            <div class="stat-label">2026 SNS 대상 수상 기관</div>
+          </div>
+        </div>
+
+        <a href="#about" class="scroll-indicator" aria-label="아래 섹션으로 이동">
+          <span>Scroll Down</span>
+          <span class="scroll-circle" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 02: BRAND TICKER & PHILOSOPHY (LIGHT)
+         ====================================================================== -->
+    <div class="marquee-bar" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>COLLECTIVE INTELLIGENCE</span><span class="marquee-sep"></span>
+          <span>INTEGRATED MARKETING</span><span class="marquee-sep"></span>
+          <span>HIVE PARTNERS</span><span class="marquee-sep"></span>
+          <span>SINCE 2008</span><span class="marquee-sep"></span>
+          <span>PUBLIC &amp; BRAND COMMUNICATION</span><span class="marquee-sep"></span>
+        </div>
+        <div class="marquee-group">
+          <span>COLLECTIVE INTELLIGENCE</span><span class="marquee-sep"></span>
+          <span>INTEGRATED MARKETING</span><span class="marquee-sep"></span>
+          <span>HIVE PARTNERS</span><span class="marquee-sep"></span>
+          <span>SINCE 2008</span><span class="marquee-sep"></span>
+          <span>PUBLIC &amp; BRAND COMMUNICATION</span><span class="marquee-sep"></span>
+        </div>
+      </div>
+    </div>
+
+    <section class="about-section section-pad" id="about">
+      <div class="container about-split">
+        <div class="about-lead">
+          <div class="eyebrow">01 — ABOUT US</div>
+          <h2 class="section-title" data-reveal>
+            <span class="reveal-mask"><span class="reveal-line">집단지성으로 만드는</span></span>
+            <span class="reveal-mask"><span class="reveal-line">새로운 마케팅의 가치</span></span>
+          </h2>
+          <p class="about-desc fade-up">
+            주식회사 하이브파트너스는 대전광역시 유성구에 본사를 둔 통합 마케팅 전문 기업입니다.
+            공공기관·지방자치단체·교육기관·민간기업을 대상으로 SNS 운영, 광고 기획, 디자인, 영상 제작 및
+            웹 개발까지 연결되는 맞춤형 커뮤니케이션 솔루션을 제공합니다.
+          </p>
+        </div>
+
+        <div>
+          <div class="name-cards fade-up">
+            <article class="name-card">
+              <div class="word">HIVE</div>
+              <p>벌집을 의미하며, 수평적 의사소통과 집단지성을 통한 창의적 문제 해결을 상징합니다.</p>
+            </article>
+            <article class="name-card">
+              <div class="word">PARTNERS</div>
+              <p>고객과 단순한 계약 관계를 넘어 긴밀히 협력하고 함께 발전하는 동반자를 의미합니다.</p>
+            </article>
+          </div>
+
+          <div class="values-grid fade-up">
+            <article class="value-card">
+              <div class="value-en">ALTRUISTIC</div>
+              <h3 class="value-ko">이타심</h3>
+              <p class="value-desc">구성원과 사회에 대한 진심 어린 배려</p>
+            </article>
+            <article class="value-card">
+              <div class="value-en">RESPONSIBLE</div>
+              <h3 class="value-ko">책임감</h3>
+              <p class="value-desc">맡은 업무와 고객과의 약속에 대한 책임</p>
+            </article>
+            <article class="value-card">
+              <div class="value-en">POSITIVENESS</div>
+              <h3 class="value-ko">적극성</h3>
+              <p class="value-desc">도전을 두려워하지 않는 업무에 대한 열정</p>
+            </article>
+            <article class="value-card">
+              <div class="value-en">PROFESSIONAL</div>
+              <h3 class="value-ko">전문성</h3>
+              <p class="value-desc">각 직무 영역의 깊이 있는 전문 역량</p>
+            </article>
+            <article class="value-card">
+              <div class="value-en">LEADERSHIP</div>
+              <h3 class="value-ko">리더십</h3>
+              <p class="value-desc">프로젝트와 조직을 주도적으로 이끄는 힘</p>
+            </article>
+            <article class="value-card">
+              <div class="value-en">COMMUNICATION</div>
+              <h3 class="value-ko">소통력</h3>
+              <p class="value-desc">고객 및 구성원과의 명쾌하고 유연한 소통</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 03: WHY HIVE PARTNERS — STICKY STEPPER (MIST LIGHT)
+         ====================================================================== -->
+    <section class="why-section section-pad" id="why">
+      <div class="container why-grid">
+        <div class="why-sticky">
+          <div class="eyebrow">02 — WHY HIVE PARTNERS</div>
+          <h2 class="section-title" data-reveal>
+            <span class="reveal-mask"><span class="reveal-line">경험과 성과로</span></span>
+            <span class="reveal-mask"><span class="reveal-line">증명하는 전문성</span></span>
+          </h2>
+          <div class="step-counter" aria-live="polite">
+            <span class="step-big" id="stepNumber">01</span>
+            <span class="step-total">/ 03</span>
+          </div>
+          <div class="step-nav" aria-hidden="true">
+            <span class="step-pill is-active" data-pill="01">01 PUBLIC</span>
+            <span class="step-pill" data-pill="02">02 INTEGRATED</span>
+            <span class="step-pill" data-pill="03">03 TRUST</span>
+          </div>
+        </div>
+
+        <div class="why-cards">
+          <article class="why-card is-active" data-step="01">
+            <div class="why-card-head">
+              <span class="why-num">01</span>
+              <span class="why-tag">PUBLIC &amp; INSTITUTIONAL</span>
+            </div>
+            <h3>공공기관·지자체 특화 마케팅 노하우</h3>
+            <p>
+              지방자치단체, 공기업, 연구기관 및 교육기관의 다양한 홍보 프로젝트를 수행하며
+              공공 커뮤니케이션의 기준과 트렌드를 깊이 이해합니다. 2026년 대한민국 SNS 대상에서는
+              운영 대행 기관 4곳이 수상하며 실질적인 채널 운영 역량을 입증했습니다.
+            </p>
+            <div class="why-metrics">
+              <span class="metric-chip">정부 광고 협력사 선정 (2021)</span>
+              <span class="metric-chip">2026 대한민국 SNS 대상 4개 기관 수상</span>
+            </div>
+          </article>
+
+          <article class="why-card" data-step="02">
+            <div class="why-card-head">
+              <span class="why-num">02</span>
+              <span class="why-tag">ONE-STOP SOLUTION</span>
+            </div>
+            <h3>전략부터 실행까지, 원스톱 통합 마케팅</h3>
+            <p>
+              마케팅 전략 수립부터 SNS 채널 운영, 숏폼 영상, 온·오프라인 매체 광고, 편집·그래픽 디자인,
+              웹·앱 구축까지 6대 사업 영역을 유기적으로 연결합니다. 단일 파트너와 일관된 브랜드 메시지를
+              빠르고 정교하게 실행할 수 있습니다.
+            </p>
+            <div class="why-metrics">
+              <span class="metric-chip">6대 통합 사업 영역</span>
+              <span class="metric-chip">산업디자인전문회사 등록</span>
+              <span class="metric-chip">기업부설연구소 운영</span>
+            </div>
+          </article>
+
+          <article class="why-card" data-step="03">
+            <div class="why-card-head">
+              <span class="why-num">03</span>
+              <span class="why-tag">SOLID &amp; SUSTAINABLE</span>
+            </div>
+            <h3>18년 업력과 ESG A등급의 탄탄한 신뢰</h3>
+            <p>
+              2008년 설립 이후 약 18년간 축적된 운영 안정성을 바탕으로 고객사와 장기적인 파트너십을
+              이어갑니다. 2025년 ESG 경영 수준 A등급 취득과 함께 자본총계(22.9억 원) 및 당기순이익의
+              꾸준한 성장세를 유지하고 있습니다.
+            </p>
+            <div class="why-metrics">
+              <span class="metric-chip">2025 ESG 경영 수준 A등급</span>
+              <span class="metric-chip">2025 매출액 35.66억 원</span>
+              <span class="metric-chip">청년친화강소기업·가족친화기업</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 04: WHAT WE DO — 6 SERVICES (DARK)
+         ====================================================================== -->
+    <section class="services-section section-pad" id="services">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow">03 — SERVICES</div>
+            <h2 class="section-title" data-reveal>
+              <span class="reveal-mask"><span class="reveal-line">하나의 파트너,</span></span>
+              <span class="reveal-mask"><span class="reveal-line">6가지 통합 마케팅 솔루션</span></span>
+            </h2>
+          </div>
+          <p class="section-sub fade-up">
+            브랜드의 목표와 매체 환경에 맞춰 전략·콘텐츠·디자인·개발 역량을 최적의 조합으로 제공합니다.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card fade-up">
+            <div class="service-top">
+              <span class="service-idx">01</span>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div>
+              <div class="service-en">Marketing Strategy Consulting</div>
+              <h3 class="service-title">마케팅 전략 및 컨설팅</h3>
+              <p class="service-desc">시장 및 타깃 분석을 바탕으로 브랜드 홍보 기획과 실행 가능한 통합 마케팅 전략을 수립합니다.</p>
+            </div>
+            <div class="service-tags">
+              <span>#시장분석</span><span>#브랜드전략</span><span>#홍보기획</span>
+            </div>
+          </article>
+
+          <article class="service-card fade-up">
+            <div class="service-top">
+              <span class="service-idx">02</span>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div>
+              <div class="service-en">SNS Development &amp; Management</div>
+              <h3 class="service-title">SNS 개발 및 운영</h3>
+              <p class="service-desc">채널 특성에 맞는 콘텐츠 기획, 숏폼·릴스 제작, 참여형 이벤트로 살아있는 소통을 이끕니다.</p>
+            </div>
+            <div class="service-tags">
+              <span>#SNS운영</span><span>#숏폼·릴스</span><span>#참여이벤트</span>
+            </div>
+          </article>
+
+          <article class="service-card fade-up">
+            <div class="service-top">
+              <span class="service-idx">03</span>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div>
+              <div class="service-en">On/Offline Media Advertising</div>
+              <h3 class="service-title">온·오프라인 광고</h3>
+              <p class="service-desc">온라인 매체·SNS 퍼포먼스 광고부터 옥외광고와 현장 프로모션까지 도달을 극대화합니다.</p>
+            </div>
+            <div class="service-tags">
+              <span>#SNS광고</span><span>#옥외광고</span><span>#오프라인홍보</span>
+            </div>
+          </article>
+
+          <article class="service-card fade-up">
+            <div class="service-top">
+              <span class="service-idx">04</span>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div>
+              <div class="service-en">Editorial &amp; Graphic Design</div>
+              <h3 class="service-title">편집 및 그래픽 디자인</h3>
+              <p class="service-desc">홍보 책자, 포스터, 리플릿, 뉴스레터 등 정보 전달력과 심미성을 갖춘 인쇄·편집물을 제작합니다.</p>
+            </div>
+            <div class="service-tags">
+              <span>#포스터</span><span>#브로슈어</span><span>#리플릿·뉴스레터</span>
+            </div>
+          </article>
+
+          <article class="service-card fade-up">
+            <div class="service-top">
+              <span class="service-idx">05</span>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div>
+              <div class="service-en">Design &amp; Creative Work</div>
+              <h3 class="service-title">디자인 및 크리에이티브</h3>
+              <p class="service-desc">브랜드 고유의 매력을 각인시키는 영상 콘텐츠, 캐릭터, 굿즈 및 홍보용 디자인을 구현합니다.</p>
+            </div>
+            <div class="service-tags">
+              <span>#영상제작</span><span>#캐릭터·굿즈</span><span>#브랜드콘텐츠</span>
+            </div>
+          </article>
+
+          <article class="service-card fade-up">
+            <div class="service-top">
+              <span class="service-idx">06</span>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div>
+              <div class="service-en">Web &amp; App Development</div>
+              <h3 class="service-title">웹 및 앱 개발</h3>
+              <p class="service-desc">기업·기관 공식 홈페이지 구축부터 인터랙티브 웹 콘텐츠와 디지털 서비스 개발을 수행합니다.</p>
+            </div>
+            <div class="service-tags">
+              <span>#홈페이지구축</span><span>#웹콘텐츠</span><span>#디지털서비스</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 05: OUR PROJECTS — PORTFOLIO (DARK)
+         ====================================================================== -->
+    <section class="portfolio-section section-pad" id="portfolio">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow">04 — PORTFOLIO</div>
+            <h2 class="section-title" data-reveal>
+              <span class="reveal-mask"><span class="reveal-line">Our Projects</span></span>
+            </h2>
+          </div>
+          <p class="section-sub fade-up">
+            공공기관, 지방자치단체, 대학 및 민간 브랜드와 함께 완성한 주요 프로젝트 아카이브입니다.
+          </p>
+        </div>
+
+        <!-- Featured 2026 Award Winners -->
+        <div class="featured-label">
+          <span>★ FEATURED — 2026 대한민국 SNS 대상 수상 운영 대행 기관 (4개 기관)</span>
+          <span style="color: var(--muted); font-weight: 400; font-size: 0.8rem;">2026.11.30 보도 기준</span>
+        </div>
+
+        <div class="featured-grid fade-up">
+          <article class="featured-card fc-bg-1">
+            <svg class="fc-pattern" viewBox="0 0 100 100" fill="none" stroke="#FFC107" stroke-width="1.5">
+              <polygon points="50,4 94,27 94,73 50,96 6,73 6,27"/>
+              <polygon points="50,20 80,35 80,65 50,80 20,65 20,35"/>
+            </svg>
+            <span class="fc-award-badge">최우수상 · 공공기업·공사</span>
+            <div class="fc-content">
+              <div class="fc-sector">SNS 운영 대행</div>
+              <h3 class="fc-client">경상북도개발공사</h3>
+              <p class="fc-desc">지역 밀착형 공공 커뮤니케이션 및 SNS 채널 활성화</p>
+            </div>
+          </article>
+
+          <article class="featured-card fc-bg-2">
+            <svg class="fc-pattern" viewBox="0 0 100 100" fill="none" stroke="#FFC107" stroke-width="1.5">
+              <polygon points="50,4 94,27 94,73 50,96 6,73 6,27"/>
+              <circle cx="50" cy="50" r="24"/>
+            </svg>
+            <span class="fc-award-badge">최우수상 · 공공기업·공기업</span>
+            <div class="fc-content">
+              <div class="fc-sector">SNS 운영 대행</div>
+              <h3 class="fc-client">충북경제자유구역청</h3>
+              <p class="fc-desc">투자·산업 인프라 홍보 콘텐츠 기획 및 채널 운영</p>
+            </div>
+          </article>
+
+          <article class="featured-card fc-bg-3">
+            <svg class="fc-pattern" viewBox="0 0 100 100" fill="none" stroke="#FFC107" stroke-width="1.5">
+              <polygon points="50,4 94,27 94,73 50,96 6,73 6,27"/>
+              <line x1="6" y1="27" x2="94" y2="73"/><line x1="94" y1="27" x2="6" y2="73"/>
+            </svg>
+            <span class="fc-award-badge">최우수상 · 기초지자체·자치구</span>
+            <div class="fc-content">
+              <div class="fc-sector">SNS 운영 대행</div>
+              <h3 class="fc-client">대전광역시 중구청</h3>
+              <p class="fc-desc">구민 소통 중심의 트렌디한 시정 홍보 SNS 운영</p>
+            </div>
+          </article>
+
+          <article class="featured-card fc-bg-4">
+            <svg class="fc-pattern" viewBox="0 0 100 100" fill="none" stroke="#FFC107" stroke-width="1.5">
+              <polygon points="50,4 94,27 94,73 50,96 6,73 6,27"/>
+              <rect x="28" y="28" width="44" height="44" transform="rotate(45 50 50)"/>
+            </svg>
+            <span class="fc-award-badge">수상 · 비영리 부문</span>
+            <div class="fc-content">
+              <div class="fc-sector">SNS 운영 및 관리</div>
+              <h3 class="fc-client">백제세계유산센터</h3>
+              <p class="fc-desc">세계유산의 가치를 전하는 디지털 스토리텔링 운영</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="filter-tabs" role="tablist" aria-label="포트폴리오 카테고리 필터">
+          <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">ALL (12)</button>
+          <button class="filter-btn" data-filter="sns" role="tab" aria-selected="false">SNS</button>
+          <button class="filter-btn" data-filter="video" role="tab" aria-selected="false">영상·릴스</button>
+          <button class="filter-btn" data-filter="design" role="tab" aria-selected="false">디자인·광고</button>
+          <button class="filter-btn" data-filter="event" role="tab" aria-selected="false">행사·굿즈</button>
+        </div>
+
+        <!-- RAWWAVE-style Project List -->
+        <div class="archive-head">
+          <span>Client</span>
+          <span>Project Scope</span>
+          <span>Category</span>
+          <span></span>
+        </div>
+
+        <ul class="project-list" id="projectList">
+          <li class="project-row" data-cat="sns" data-color="linear-gradient(135deg,#2c2314,#121214)" data-client="백제세계유산센터" data-task="SNS 운영 및 관리" data-label="SNS · HERITAGE">
+            <span class="project-client">백제세계유산센터</span>
+            <span class="project-task">SNS 운영 및 관리</span>
+            <span class="project-cat">SNS</span>
+            <span class="project-arrow" aria-hidden="true">→</span>
+          </li>
+          <li class="project-row" data-cat="sns" data-color="linear-gradient(135deg,#1d2633,#121214)" data-client="독립기념관" data-task="공식 SNS 채널 운영" data-label="SNS · PUBLIC">
+            <span class="project-client">독립기념관</span>
+            <span class="project-task">SNS 운영</span>
+            <span class="project-cat">SNS</span>
+            <span class="project-arrow" aria-hidden="true">→</span>
+          </li>
+          <li class="project-row" data-cat="sns" data-color="linear-gradient(135deg,#162b30,#121214)" data-client="충북경제자유구역청" data-task="공식 SNS 운영" data-label="SNS · AWARD WINNER">
+            <span class="project-client">충북경제자유구역청</span>
+            <span class="project-task">SNS 운영</span>
+            <span class="project-cat">SNS</span>
+            <span class="project-arrow" aria-hidden="true">→</span>
+          </li>
+          <li class="project-row" data-cat="sns video" data-color="linear-gradient(135deg,#1d2d22,#121214)" data-client="보은군청" data-task="SNS 운영 및 릴스 제작" data-label="SNS &amp; REELS">
+            <span class="project-client">보은군청</span>
+            <span class="project-task">SNS 운영 및 릴스 제작</span>
+            <span class="project-cat">SNS·영상</span>
+            <span class="project-arrow" aria-hidden="true">→</span>
+          </li>
+          <li class="project-row" data-cat="sns video" data-color="linear-gradient(135deg,#2e202c,#121214)" data-client="남원시청" data-task="SNS 운영 및 릴스 제작" data-label="SNS &amp; REELS">
+            <span class="project-client">남원시청</span>
+            <span class="project-task">SNS 운영 및 릴스 제작</span>
+            <span class="project-cat">SNS·영상</span>
+            <span class="project-arrow" aria-hidden="true">→</span>
+          </li>
+          <li class="project-row" data-cat="sns" data-color="linear-gradient(135deg,#211f38,#121214)" data-client="대전글로벌게임센터" data-task="SNS 운영" data-label="SNS · GAME &amp; TECH">
+            <span class="project-client">대전글로벌게임센터</span>
+            <span class="project-task">SNS 운영</span>
+            <span class="project-cat">SNS</span>
+            <span class="project-arrow" aria-hidden="true">→</span>
+          </li>
+          <li class="project-row" data-cat="video design" data-color="linear-gradient(135deg,#332519,#121214)" data-client="충남문화관광재단" data-task="릴스 제작 및 SNS 광고" data-label="AD &amp; VIDEO">
+            <span class="project-client">충남문화관광재단</span>
+            <span class="project-task">릴스 제작 및 SNS 광고</span>
+            <span class="project-cat">광고·영상</span>
+            <span class="project-arrow" aria-hidden="true">→</span>
+          </li>
+          <li class="project-row" data-cat="design" data-color="linear-gradient(135deg,#192b28,#121214)" data-client="대전관광공사" data-task="플로깅 이벤트 포스터 제작" data-label="EDITORIAL DESIGN">
+            <span class="project-client">대전관광공사</span>
+            <span class="project-task">플로깅 이벤트 포스터 제작</span>
+            <span class="project-cat">디자인</span>
+            <span class="project-arrow" aria-hidden="true">→</span>
+          </li>
+          <li class="project-row" data-cat="video" data-color="linear-gradient(135deg,#361e26,#121214)" data-client="커넥트현대 청주" data-task="1주년 행사 릴스 제작" data-label="SHORT-FORM VIDEO">
+            <span class="project-client">커넥트현대 청주</span>
+            <span class="project-task">1주년 행사 릴스 제작</span>
+            <span class="project-cat">영상</span>
+            <span class="project-arrow" aria-hidden="true">→</span>
+          </li>
+          <li class="project-row" data-cat="design" data-color="linear-gradient(135deg,#1c2536,#121214)" data-client="한국화학연구원" data-task="50주년 옥외광고물 제작" data-label="OOH DESIGN">
+            <span class="project-client">한국화학연구원</span>
+            <span class="project-task">50주년 옥외광고물 제작</span>
+            <span class="project-cat">디자인</span>
+            <span class="project-arrow" aria-hidden="true">→</span>
+          </li>
+          <li class="project-row" data-cat="event" data-color="linear-gradient(135deg,#332a15,#121214)" data-client="우송대학교" data-task="캐릭터 굿즈 제작" data-label="CHARACTER GOODS">
+            <span class="project-client">우송대학교</span>
+            <span class="project-task">캐릭터 굿즈 제작</span>
+            <span class="project-cat">굿즈</span>
+            <span class="project-arrow" aria-hidden="true">→</span>
+          </li>
+          <li class="project-row" data-cat="event" data-color="linear-gradient(135deg,#2c1e36,#121214)" data-client="대전광역시" data-task="0시 축제 공모전 운영 및 관리" data-label="FESTIVAL &amp; EVENT">
+            <span class="project-client">대전광역시</span>
+            <span class="project-task">0시 축제 공모전 운영 및 관리</span>
+            <span class="project-cat">행사</span>
+            <span class="project-arrow" aria-hidden="true">→</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Floating Preview Card (Desktop Hover) -->
+      <div class="floating-preview" id="floatingPreview" aria-hidden="true">
+        <div class="fp-tag" id="fpTag">PROJECT</div>
+        <div>
+          <div class="fp-title" id="fpTitle">Client</div>
+          <div class="fp-sub" id="fpSub">Scope</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 06: AWARDS, CERTIFICATIONS & HISTORY (LIGHT)
+         ====================================================================== -->
+    <section class="awards-section section-pad" id="awards">
+      <div class="container">
+        <div class="eyebrow">05 — AWARDS &amp; HISTORY</div>
+        <h2 class="section-title" style="margin-bottom: 40px;" data-reveal>
+          <span class="reveal-mask"><span class="reveal-line">신뢰를 쌓아온</span></span>
+          <span class="reveal-mask"><span class="reveal-line">18년의 수상과 인증</span></span>
+        </h2>
+
+        <!-- Awards Highlight Banner -->
+        <div class="awards-banner fade-up">
+          <div>
+            <span class="fc-award-badge">2026 MAJOR ACHIEVEMENT</span>
+            <h3>2026 대한민국 SNS 대상<br /><span>운영 대행 기관 4곳 수상</span></h3>
+            <p>
+              경상북도개발공사·충북경제자유구역청·대전광역시 중구청 최우수상 및
+              백제세계유산센터 수상으로 공공 디지털 홍보 역량을 증명했습니다.
+            </p>
+          </div>
+          <div class="awards-mini-grid">
+            <div class="award-mini-item">
+              <div class="year">2025</div>
+              <div class="name">ESG 경영 수준 A등급 취득</div>
+            </div>
+            <div class="award-mini-item">
+              <div class="year">2024</div>
+              <div class="name">소셜아이어워드 최우수상</div>
+            </div>
+            <div class="award-mini-item">
+              <div class="year">2023</div>
+              <div class="name">올해의 SNS 종합대상 · 프로젝트경영대상</div>
+            </div>
+            <div class="award-mini-item">
+              <div class="year">2021</div>
+              <div class="name">정부 광고 협력사 선정</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certifications -->
+        <div class="cert-block fade-up">
+          <div class="sub-heading">
+            <span>주요 인증 및 선정 이력</span>
+            <span class="sub-note">※ 공식 기업 소개 기준 취득 연도 병기</span>
+          </div>
+          <div class="cert-grid">
+            <div class="cert-item"><span class="cert-year">2025</span><span class="cert-name">ESG 경영 수준 A등급</span></div>
+            <div class="cert-item"><span class="cert-year">2022</span><span class="cert-name">대전광역시 좋은 일터 조성사업 우수기업</span></div>
+            <div class="cert-item"><span class="cert-year">2022</span><span class="cert-name">청년친화강소기업</span></div>
+            <div class="cert-item"><span class="cert-year">2021</span><span class="cert-name">가족친화기업 인증</span></div>
+            <div class="cert-item"><span class="cert-year">2019</span><span class="cert-name">기업부설연구소 인정서</span></div>
+            <div class="cert-item"><span class="cert-year">2019</span><span class="cert-name">기술혁신형 중소기업(INNO-BIZ) 확인서</span></div>
+            <div class="cert-item"><span class="cert-year">2019</span><span class="cert-name">벤처기업확인서</span></div>
+            <div class="cert-item"><span class="cert-year">2014</span><span class="cert-name">산업디자인전문회사 등록</span></div>
+          </div>
+        </div>
+
+        <!-- History Timeline -->
+        <div class="fade-up">
+          <div class="sub-heading">
+            <span>기업 연혁 (2008 — 2026)</span>
+            <div class="timeline-controls">
+              <button class="tl-btn" id="tlPrev" aria-label="이전 연혁 보기">←</button>
+              <button class="tl-btn" id="tlNext" aria-label="다음 연혁 보기">→</button>
+            </div>
+          </div>
+
+          <div class="timeline-scroller" id="timelineScroller" tabindex="0" aria-label="하이브파트너스 기업 연혁 가로 스크롤">
+            <article class="timeline-card is-highlight">
+              <div class="tl-year">2026</div>
+              <p class="tl-text">운영 대행 기관 4곳의 대한민국 SNS 대상 수상</p>
+            </article>
+            <article class="timeline-card is-highlight">
+              <div class="tl-year">2025</div>
+              <p class="tl-text">ESG 경영 수준 A등급 취득</p>
+            </article>
+            <article class="timeline-card">
+              <div class="tl-year">2024</div>
+              <p class="tl-text">충남대학교 가족회사 협약, 소셜아이어워드 최우수상</p>
+            </article>
+            <article class="timeline-card">
+              <div class="tl-year">2023</div>
+              <p class="tl-text">프로젝트경영대상 및 올해의 SNS 종합대상 수상</p>
+            </article>
+            <article class="timeline-card">
+              <div class="tl-year">2022</div>
+              <p class="tl-text">청년친화강소기업 선정, 좋은 일터 조성사업 인증</p>
+            </article>
+            <article class="timeline-card">
+              <div class="tl-year">2021</div>
+              <p class="tl-text">가족친화기업 인증 및 정부 광고 협력사 선정</p>
+            </article>
+            <article class="timeline-card">
+              <div class="tl-year">2019</div>
+              <p class="tl-text">대전시티즌 공식 마케팅 대행, SNS 관련 수상</p>
+            </article>
+            <article class="timeline-card">
+              <div class="tl-year">2016</div>
+              <p class="tl-text">기술혁신형 중소기업(INNO-BIZ) 인증</p>
+            </article>
+            <article class="timeline-card">
+              <div class="tl-year">2014</div>
+              <p class="tl-text">하이브파트너스로 사명 변경, 산업디자인전문회사 등록</p>
+            </article>
+            <article class="timeline-card">
+              <div class="tl-year">2013</div>
+              <p class="tl-text">기업부설연구소 설립 및 벤처기업확인서 취득</p>
+            </article>
+            <article class="timeline-card">
+              <div class="tl-year">2012</div>
+              <p class="tl-text">㈜NCA로 사명 변경</p>
+            </article>
+            <article class="timeline-card">
+              <div class="tl-year">2010</div>
+              <p class="tl-text">㈜네이버충청센터로 사명 변경</p>
+            </article>
+            <article class="timeline-card">
+              <div class="tl-year">2008</div>
+              <p class="tl-text">㈜NHN 충청센터 선정 및 법인 설립 (5월 21일)</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 07: CONTACT CTA & FOOTER (DARK)
+         ====================================================================== -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <div class="eyebrow">06 — CONTACT US</div>
+            <h2 class="contact-headline font-display" data-reveal>
+              <span class="reveal-mask"><span class="reveal-line">Let's Work</span></span>
+              <span class="reveal-mask"><span class="reveal-line"><span>Together.</span></span></span>
+            </h2>
+            <p class="contact-lead fade-up">
+              당신의 다음 프로젝트를 함께 시작하세요.<br />
+              공공기관·지자체·기업의 홍보 목표에 맞춘 최적의 제안을 준비합니다.
+            </p>
+
+            <div class="direct-links fade-up">
+              <a href="tel:042-486-5552" class="direct-link">
+                <small>TEL</small><span>042-486-5552</span>
+              </a>
+              <a href="mailto:hive@hivep.co.kr" class="direct-link">
+                <small>EMAIL</small><span>hive@hivep.co.kr</span>
+              </a>
+              <div class="direct-link" style="color: var(--muted); font-size: 0.95rem; font-weight: 500;">
+                <small>FAX</small><span>042-486-5556</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="inquiry-box fade-up" id="inquiryForm" novalidate>
+            <span class="form-label">희망 프로젝트 분야 (복수 선택 가능)</span>
+            <div class="chip-group" id="chipGroup">
+              <button type="button" class="service-chip is-selected">SNS 운영</button>
+              <button type="button" class="service-chip">마케팅 전략</button>
+              <button type="button" class="service-chip">온·오프라인 광고</button>
+              <button type="button" class="service-chip">편집·그래픽 디자인</button>
+              <button type="button" class="service-chip">영상·크리에이티브</button>
+              <button type="button" class="service-chip">웹·앱 개발</button>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label class="form-label" for="orgName">기관 / 기업명 *</label>
+                <input class="form-input" id="orgName" name="orgName" type="text" placeholder="예: ○○공사 홍보팀" required />
+              </div>
+              <div>
+                <label class="form-label" for="contactName">담당자 성함 *</label>
+                <input class="form-input" id="contactName" name="contactName" type="text" placeholder="성함을 입력해 주세요" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label class="form-label" for="contactPhone">연락처 *</label>
+                <input class="form-input" id="contactPhone" name="contactPhone" type="tel" placeholder="010-0000-0000" required />
+              </div>
+              <div>
+                <label class="form-label" for="contactEmail">이메일 *</label>
+                <input class="form-input" id="contactEmail" name="contactEmail" type="email" placeholder="name@organization.kr" required />
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label" for="projectDetail">프로젝트 개요 및 일정</label>
+              <textarea class="form-textarea" id="projectDetail" name="projectDetail" placeholder="예상 일정, 과업 범위, 참고 사항 등을 자유롭게 남겨 주세요."></textarea>
+            </div>
+
+            <div class="form-footer">
+              <label class="privacy-check">
+                <input type="checkbox" id="privacyAgree" required />
+                <span>문의 응대를 위한 개인정보 수집 및 이용에 동의합니다.</span>
+              </label>
+              <button type="submit" class="btn btn-primary magnetic rollup-trigger">
+                <span class="rollup"><span>문의 접수하기</span><span aria-hidden="true">문의 접수하기</span></span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <footer class="footer-meta">
+          <div class="company-info">
+            <p><strong>주식회사 하이브파트너스 (HIVE PARTNERS)</strong> · 대표이사 조상호 · 설립일 2008년 5월 21일</p>
+            <p>본사: 대전광역시 유성구 복용동로 43, F543호 (도안 더리브 시그니처)</p>
+            <p>TEL 042-486-5552 · FAX 042-486-5556 · E-mail hive@hivep.co.kr</p>
+          </div>
+          <div class="footer-right">
+            <div class="footer-links">
+              <a href="https://hivepartners.co.kr" target="_blank" rel="noopener noreferrer">공식 홈페이지</a>
+              <a href="#top">TOP ↑</a>
+            </div>
+            <p>© 2026 HIVE PARTNERS. All rights reserved.</p>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ----------------------------------------------------------------------
+         1. GNB SCROLL BEHAVIOR & MOBILE DRAWER
+         ---------------------------------------------------------------------- */
+      const header = document.getElementById('siteHeader');
+      const mobileToggle = document.getElementById('mobileToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      let lastScrollY = window.scrollY;
+
+      window.addEventListener('scroll', () => {
+        const currentY = window.scrollY;
+        header.classList.toggle('is-scrolled', currentY > 40);
+        if (currentY > 240 && currentY > lastScrollY && !mobileDrawer.classList.contains('is-open')) {
+          header.classList.add('is-hidden');
+        } else {
+          header.classList.remove('is-hidden');
+        }
+        lastScrollY = currentY;
+      }, { passive: true });
+
+      mobileToggle.addEventListener('click', () => {
+        const isOpen = mobileDrawer.classList.toggle('is-open');
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+        mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+      });
+
+      document.querySelectorAll('.drawer-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.remove('is-open');
+          mobileToggle.setAttribute('aria-expanded', 'false');
+          mobileDrawer.setAttribute('aria-hidden', 'true');
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         2. HERO HEXAGON COLLECTIVE INTELLIGENCE CANVAS
+         ---------------------------------------------------------------------- */
+      const canvas = document.getElementById('hiveCanvas');
+      if (canvas && !reducedMotion) {
+        const ctx = canvas.getContext('2d');
+        let width, height, nodes = [];
+        const mouse = { x: -999, y: -999 };
+
+        function resizeCanvas() {
+          width = canvas.width = canvas.offsetWidth;
+          height = canvas.height = canvas.offsetHeight;
+          const count = Math.min(42, Math.floor((width * height) / 28000));
+          nodes = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+            r: Math.random() * 2 + 1.5
+          }));
+        }
+
+        function drawHex(x, y, size) {
+          ctx.beginPath();
+          for (let i = 0; i < 6; i++) {
+            const angle = (Math.PI / 3) * i - Math.PI / 6;
+            const px = x + size * Math.cos(angle);
+            const py = y + size * Math.sin(angle);
+            i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+        }
+
+        function animateCanvas() {
+          ctx.clearRect(0, 0, width, height);
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            n.x += n.vx;
+            n.y += n.vy;
+            if (n.x < 0 || n.x > width) n.vx *= -1;
+            if (n.y < 0 || n.y > height) n.vy *= -1;
+
+            for (let j = i + 1; j < nodes.length; j++) {
+              const m = nodes[j];
+              const dist = Math.hypot(n.x - m.x, n.y - m.y);
+              if (dist < 170) {
+                ctx.strokeStyle = `rgba(255, 193, 7, ${(1 - dist / 170) * 0.18})`;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(n.x, n.y);
+                ctx.lineTo(m.x, m.y);
+                ctx.stroke();
+              }
+            }
+
+            const mDist = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+            ctx.fillStyle = mDist < 160 ? 'rgba(255, 193, 7, 0.9)' : 'rgba(255, 255, 255, 0.35)';
+            drawHex(n.x, n.y, mDist < 160 ? n.r * 2.2 : n.r * 1.4);
+            ctx.fill();
+          }
+          requestAnimationFrame(animateCanvas);
+        }
+
+        resizeCanvas();
+        animateCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('mousemove', (e) => {
+          const rect = canvas.getBoundingClientRect();
+          mouse.x = e.clientX - rect.left;
+          mouse.y = e.clientY - rect.top;
+        }, { passive: true });
+      }
+
+      /* ----------------------------------------------------------------------
+         3. INTERSECTION REVEAL & COUNT-UP STATS
+         ---------------------------------------------------------------------- */
+      const revealEls = document.querySelectorAll('[data-reveal], .fade-up');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            const lines = entry.target.querySelectorAll('.reveal-line');
+            lines.forEach((line, idx) => {
+              line.style.transitionDelay = `${idx * 0.11}s`;
+              line.classList.add('is-visible');
+            });
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.16 });
+
+      revealEls.forEach((el) => revealObserver.observe(el));
+
+      // Count-up
+      const counters = document.querySelectorAll('.count-up');
+      const countObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = parseInt(el.dataset.target, 10);
+          if (reducedMotion) {
+            el.textContent = target;
+            countObserver.unobserve(el);
+            return;
+          }
+          const duration = 900;
+          const start = performance.now();
+          function tick(now) {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.
